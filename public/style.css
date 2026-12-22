@@ -1,0 +1,477 @@
+/* Tokens are copied from index.html of pysentry.com: same names, same values. */
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+
+  --fg: #111111;
+  --fg-secondary: #555555;
+  --fg-muted: #6b6b6b;
+
+  --accent: #ce422b;
+  --accent-hover: #b2351f;
+
+  --line: #e6e6e6;
+  --line-strong: #d4d4d4;
+
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* the whole type scale: pick one of these, don't add a size */
+  --text-display: clamp(32px, 4.4vw, 48px);
+  --text-lead: 18px;
+  --text-body: 16px;
+  --text-note: 14px;
+  --text-code: 13px;
+  --text-label: 12px;
+
+  color-scheme: light;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: var(--text-body);
+  letter-spacing: -0.01em;
+}
+
+.progress {
+  font-family: var(--mono);
+  font-size: var(--text-code);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+}
+
+.intro {
+  padding: 72px 0 56px;
+  outline: none;
+}
+
+h1 {
+  font-size: var(--text-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+
+.intro p {
+  font-size: var(--text-lead);
+  color: var(--fg-secondary);
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+
+.intro .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-top: 24px;
+  font-size: var(--text-note);
+}
+
+.links a {
+  color: var(--fg);
+  font-weight: 500;
+  transition: color 150ms;
+}
+
+.links a::after {
+  content: " →";
+  color: var(--accent);
+}
+
+.links a:hover {
+  color: var(--accent);
+}
+
+/* ---------- questions ---------- */
+form {
+  counter-reset: question;
+}
+
+/* Hidden questions do not count, so every branch is numbered without gaps. */
+.question {
+  counter-increment: question;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 40px 0;
+  min-width: 0;
+  scroll-margin-top: 56px;
+}
+
+/* A floated legend takes part in normal layout instead of sitting on the border. */
+legend {
+  float: left;
+  width: 100%;
+  display: flex;
+  gap: 16px;
+  font-size: var(--text-lead);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin-bottom: 16px;
+}
+
+legend + * {
+  clear: both;
+}
+
+.number {
+  flex: none;
+  font-family: var(--mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: calc(var(--text-lead) * 1.35);
+  color: var(--accent-hover);
+}
+
+.number::before {
+  content: counter(question, decimal-leading-zero);
+}
+
+.required {
+  font-size: var(--text-note);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--fg-muted);
+  margin-left: 6px;
+}
+
+.hint {
+  font-size: var(--text-note);
+  color: var(--fg-muted);
+  margin: -8px 0 16px;
+}
+
+.option label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 9px 12px;
+  margin: 0 -12px;
+  cursor: pointer;
+}
+
+.option label:hover {
+  background: var(--bg-subtle);
+}
+
+.option input[type="radio"],
+.option input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  border: 1px solid var(--fg-muted);
+  background: var(--bg);
+  cursor: inherit;
+}
+
+.option input[type="radio"] {
+  border-radius: 50%;
+}
+
+.option input:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--bg);
+}
+
+.option:has(input:disabled) label {
+  color: var(--fg-muted);
+  cursor: not-allowed;
+}
+
+.option:has(input:disabled) input {
+  border-color: var(--line-strong);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--fg-muted);
+  border-radius: 0;
+  padding: 10px 12px;
+}
+
+textarea.field {
+  resize: vertical;
+}
+
+.field::placeholder {
+  color: var(--fg-muted);
+}
+
+.other {
+  display: none;
+  width: calc(100% - 30px);
+  margin: 2px 0 10px 30px;
+}
+
+.option:has(label input:checked) .other {
+  display: block;
+}
+
+.matrix-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 12px 0;
+}
+
+.segments {
+  display: flex;
+  flex: none;
+  border: 1px solid var(--line-strong);
+}
+
+.segments label {
+  position: relative;
+  cursor: pointer;
+}
+
+.segments label + label {
+  border-left: 1px solid var(--line-strong);
+}
+
+.segments input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segments span {
+  display: block;
+  padding: 7px 12px;
+  font-size: var(--text-note);
+  text-align: center;
+  white-space: nowrap;
+  color: var(--fg-secondary);
+}
+
+.segments label:hover span {
+  background: var(--bg-subtle);
+}
+
+.segments input:checked + span {
+  background: var(--accent);
+  color: #fff;
+}
+
+.segments input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.text-field {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.text-field.follow-up {
+  margin: 16px 0 0;
+}
+
+textarea + .option {
+  margin-top: 8px;
+}
+
+.text-field span {
+  display: block;
+  font-size: var(--text-note);
+  color: var(--fg-secondary);
+  margin-bottom: 6px;
+}
+
+.error {
+  font-size: var(--text-note);
+  color: var(--accent-hover);
+  margin-top: 12px;
+}
+
+/* ---------- submit ---------- */
+.submit {
+  border-top: 1px solid var(--line);
+  padding: 40px 0 72px;
+}
+
+.cf-turnstile {
+  min-height: 65px;
+  margin-bottom: 20px;
+}
+
+button {
+  font: inherit;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: background 150ms;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+button:disabled {
+  background: var(--fg-muted);
+  cursor: progress;
+}
+
+footer {
+  position: relative;
+  padding: 48px 0 120px;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-note);
+  color: var(--fg-muted);
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 84px;
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black);
+  mask-image: linear-gradient(to bottom, transparent, black);
+  pointer-events: none;
+}
+
+/* Centred on a dot: row 2, column 11 of the 28px field. */
+footer::after {
+  content: "";
+  position: absolute;
+  bottom: 40px;
+  left: 292px;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-copy {
+  font-family: var(--mono);
+}
+
+footer a {
+  color: var(--fg-secondary);
+  transition: color 150ms;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .intro {
+    padding: 48px 0 40px;
+  }
+
+  .question {
+    padding: 32px 0;
+  }
+
+  /* 16px stops iOS from zooming into a focused field; rows get a full touch target. */
+  .option label {
+    padding-block: 11px;
+  }
+
+  .matrix-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .segments label {
+    flex: 1;
+  }
+
+  .segments span {
+    padding: 11px 4px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

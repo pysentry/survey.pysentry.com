@@ -1,0 +1,292 @@
+{
+  "version": "2026-12",
+  "title": "PySentry usage survey",
+  "intro": "About four minutes, and most questions are optional. Your answers decide what I work on next. They are anonymous: contact details at the end are optional and stored separately.",
+  "questions": [
+    {
+      "id": "usage",
+      "type": "single",
+      "required": true,
+      "text": "How do you use PySentry today?",
+      "options": [
+        { "id": "regular", "text": "I use it regularly" },
+        { "id": "sometimes", "text": "I use it now and then" },
+        { "id": "trying", "text": "I'm trying it out" },
+        { "id": "stopped", "text": "I used it before and stopped" },
+        { "id": "not_yet", "text": "I haven't used it yet" }
+      ]
+    },
+    {
+      "id": "context",
+      "type": "multi",
+      "text": "What kind of projects is this about?",
+      "note": "Projects where you use PySentry, used to, or might.",
+      "options": [
+        { "id": "personal", "text": "Personal projects" },
+        { "id": "open_source", "text": "Open source projects" },
+        { "id": "work", "text": "Projects at work" },
+        { "id": "research", "text": "Research or teaching" }
+      ]
+    },
+    {
+      "id": "discovery",
+      "type": "single",
+      "text": "How did you find PySentry?",
+      "options": [
+        { "id": "github_pypi", "text": "GitHub or PyPI search" },
+        { "id": "search", "text": "Web search" },
+        { "id": "ai", "text": "An AI assistant suggested it" },
+        { "id": "reddit", "text": "Reddit" },
+        { "id": "hacker_news", "text": "Hacker News" },
+        { "id": "social", "text": "X, Mastodon, Bluesky or LinkedIn" },
+        { "id": "article", "text": "An article, a newsletter or a list of tools" },
+        { "id": "project", "text": "Another project's README, docs or issue" },
+        { "id": "colleague", "text": "A colleague, or it was already in the project" },
+        { "id": "other", "text": "Other", "input": true }
+      ]
+    },
+    {
+      "id": "formats",
+      "type": "multi",
+      "required": true,
+      "text": "Which dependency files do your projects use?",
+      "options": [
+        { "id": "uv_lock", "text": "uv.lock" },
+        { "id": "poetry_lock", "text": "poetry.lock" },
+        { "id": "pipfile_lock", "text": "Pipfile.lock" },
+        { "id": "pylock", "text": "pylock.toml" },
+        { "id": "pdm_lock", "text": "pdm.lock" },
+        { "id": "requirements_pinned", "text": "requirements.txt with pinned versions" },
+        { "id": "requirements_unpinned", "text": "requirements.txt or requirements.in without pins" },
+        { "id": "pyproject", "text": "pyproject.toml without a lock file" },
+        { "id": "pep723", "text": "Scripts with inline dependencies (PEP 723)" },
+        { "id": "conda", "text": "conda or pixi files" },
+        { "id": "setup", "text": "setup.py or setup.cfg" },
+        { "id": "other", "text": "Other", "input": true }
+      ]
+    },
+    {
+      "id": "where",
+      "type": "multi",
+      "showIf": { "usage": ["regular", "sometimes", "trying", "stopped"] },
+      "text": "Where do you run PySentry, or where did you?",
+      "options": [
+        { "id": "local", "text": "By hand on my machine" },
+        { "id": "pre_commit", "text": "Pre-commit hook on my machine" },
+        { "id": "pre_commit_ci", "text": "pre-commit.ci" },
+        { "id": "action", "text": "GitHub Actions, with the official PySentry action" },
+        { "id": "gha_own", "text": "GitHub Actions, with my own step" },
+        { "id": "gitlab", "text": "GitLab CI" },
+        { "id": "other_ci", "text": "Another CI system" },
+        { "id": "scheduled", "text": "On a schedule, across several repositories" },
+        { "id": "agent", "text": "An AI coding agent runs it" },
+        { "id": "other", "text": "Other", "input": true }
+      ]
+    },
+    {
+      "id": "fail_on",
+      "type": "single",
+      "showIf": { "usage": ["regular", "sometimes", "trying"] },
+      "text": "Which findings fail your build?",
+      "options": [
+        { "id": "low", "text": "Any severity" },
+        { "id": "medium", "text": "Medium and above (the default)" },
+        { "id": "high", "text": "High and above" },
+        { "id": "critical", "text": "Critical only" },
+        { "id": "never", "text": "None, I only read the report" },
+        { "id": "no_ci", "text": "I don't run it in CI" }
+      ]
+    },
+    {
+      "id": "features",
+      "type": "matrix",
+      "showIf": { "usage": ["regular", "sometimes", "trying"] },
+      "text": "Which of these do you know about?",
+      "columns": [
+        { "id": "use", "text": "I use it" },
+        { "id": "know", "text": "I know it" },
+        { "id": "new", "text": "New to me" }
+      ],
+      "rows": [
+        { "id": "config", "text": "Project config in .pysentry.toml or pyproject.toml" },
+        { "id": "group_thresholds", "text": "A separate fail threshold for each dependency group" },
+        { "id": "ignore_package", "text": "Ignoring every finding for a package" },
+        { "id": "ignore_no_fix", "text": "Ignoring a vulnerability until a fix is released" },
+        { "id": "status", "text": "Checks for archived and quarantined PyPI packages" },
+        { "id": "no_resolver", "text": "Auditing pinned requirements without a resolver" }
+      ]
+    },
+    {
+      "id": "other_tools",
+      "type": "multi",
+      "text": "Which other tools check your Python dependencies?",
+      "options": [
+        { "id": "pip_audit", "text": "pip-audit" },
+        { "id": "uv_audit", "text": "uv audit" },
+        { "id": "dependabot", "text": "Dependabot or GitHub dependency review" },
+        { "id": "renovate", "text": "Renovate" },
+        { "id": "osv_scanner", "text": "OSV-Scanner" },
+        { "id": "trivy_grype", "text": "Trivy or Grype" },
+        { "id": "safety", "text": "Safety" },
+        { "id": "snyk", "text": "Snyk" },
+        { "id": "socket", "text": "Socket" },
+        { "id": "none", "text": "None", "exclusive": true },
+        { "id": "other", "text": "Other", "input": true }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "multi",
+      "max": 3,
+      "showIf": { "usage": ["regular", "sometimes", "trying"] },
+      "text": "What made you choose PySentry? Pick up to three.",
+      "options": [
+        { "id": "speed", "text": "Speed" },
+        { "id": "formats", "text": "It reads my dependency files" },
+        { "id": "sources", "text": "It checks several vulnerability databases" },
+        { "id": "via", "text": "It shows which dependency pulls in a vulnerable package" },
+        { "id": "policy", "text": "Severity thresholds and ignore rules" },
+        { "id": "output", "text": "SARIF, JSON or Markdown output" },
+        { "id": "no_account", "text": "It needs no account or API key" },
+        { "id": "setup", "text": "It was easy to add to pre-commit or CI" },
+        { "id": "status", "text": "It reports archived and quarantined packages" },
+        { "id": "recommended", "text": "Someone recommended it, or it was already there" },
+        { "id": "other", "text": "Other", "input": true }
+      ]
+    },
+    {
+      "id": "without",
+      "type": "single",
+      "showIf": { "usage": ["regular", "sometimes", "trying"] },
+      "text": "How would you feel if you could no longer use PySentry?",
+      "options": [
+        { "id": "very", "text": "Very disappointed" },
+        { "id": "somewhat", "text": "Somewhat disappointed" },
+        { "id": "not", "text": "Not disappointed" }
+      ],
+      "followUp": "What would you use instead?"
+    },
+    {
+      "id": "stopped",
+      "type": "multi",
+      "showIf": { "usage": ["stopped"] },
+      "text": "Why did you stop using PySentry?",
+      "options": [
+        { "id": "uv_audit", "text": "I switched to uv audit" },
+        { "id": "pip_audit", "text": "I switched to pip-audit" },
+        { "id": "organization", "text": "My organization chose another tool" },
+        { "id": "noise", "text": "Too many false positives or too much noise" },
+        { "id": "formats", "text": "It doesn't read my dependency files" },
+        { "id": "network", "text": "It needs network access where I run checks" },
+        { "id": "bugs", "text": "Bugs or crashes" },
+        { "id": "ended", "text": "The project that needed it ended" },
+        { "id": "other", "text": "Other", "input": true }
+      ]
+    },
+    {
+      "id": "barrier",
+      "type": "multi",
+      "showIf": { "usage": ["not_yet"] },
+      "text": "What has kept you from trying PySentry?",
+      "options": [
+        { "id": "new", "text": "I only just found it, or haven't had time" },
+        { "id": "happy", "text": "I'm happy with another tool" },
+        { "id": "support", "text": "I'm not sure it supports my setup" },
+        { "id": "maintainer", "text": "I'm not sure about relying on a project with one maintainer" },
+        { "id": "approval", "text": "My organization only allows approved tools" },
+        { "id": "other", "text": "Other", "input": true }
+      ]
+    },
+    {
+      "id": "problems",
+      "type": "multi",
+      "showIf": { "usage": ["regular", "sometimes", "trying", "stopped"] },
+      "text": "Which problems have you run into?",
+      "options": [
+        { "id": "false_positive", "text": "It flagged a version that isn't affected" },
+        { "id": "false_negative", "text": "It missed a vulnerability another tool found" },
+        { "id": "noise", "text": "Duplicate or noisy output" },
+        { "id": "network", "text": "It needs network access" },
+        { "id": "versions", "text": "It checked other versions than my project uses" },
+        { "id": "ignore", "text": "It was hard to ignore one finding" },
+        { "id": "fix", "text": "It wasn't clear which version fixes the issue" },
+        { "id": "slow", "text": "Slow scans" },
+        { "id": "install", "text": "Install or platform problems" },
+        { "id": "breaking", "text": "A new version broke my setup" },
+        { "id": "docs", "text": "The docs didn't answer my question" },
+        { "id": "none", "text": "None so far", "exclusive": true },
+        { "id": "other", "text": "Other", "input": true }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "multi",
+      "required": true,
+      "max": 3,
+      "shuffle": true,
+      "text": "What would help you most next? Pick up to three.",
+      "options": [
+        { "id": "offline", "text": "Scanning offline, with a local copy of the vulnerability data" },
+        { "id": "malware", "text": "Flagging packages known to be malicious" },
+        { "id": "licenses", "text": "License checks with a list of allowed licenses" },
+        { "id": "sbom", "text": "SBOM export (CycloneDX or SPDX)" },
+        { "id": "conda", "text": "conda and pixi lock files" },
+        { "id": "ignore_expiry", "text": "Ignore rules with a reason and an expiry date" },
+        { "id": "pr_only", "text": "Failing a pull request only on vulnerabilities it adds" },
+        { "id": "fix", "text": "A command that upgrades vulnerable packages" },
+        { "id": "exploited", "text": "Showing which vulnerabilities are being exploited (KEV, EPSS)" },
+        { "id": "lowest", "text": "For libraries: checking the lowest versions I allow" },
+        { "id": "other", "text": "Other", "input": true }
+      ]
+    },
+    {
+      "id": "agents",
+      "type": "multi",
+      "text": "How should PySentry work with your AI coding agent?",
+      "options": [
+        { "id": "before_add", "text": "The agent checks a package before adding it" },
+        { "id": "mcp", "text": "An MCP server the agent can call" },
+        { "id": "skill", "text": "A ready-made skill or AGENTS.md instructions" },
+        { "id": "explain", "text": "The agent explains whether a finding affects my code" },
+        { "id": "upgrade", "text": "The agent upgrades vulnerable packages and opens a pull request" },
+        { "id": "keep_out", "text": "Not at all, I keep agents out of security checks", "exclusive": true },
+        { "id": "no_agent", "text": "I don't use coding agents", "exclusive": true }
+      ]
+    },
+    {
+      "id": "comment",
+      "type": "text",
+      "text": "What annoys you about PySentry, or what else should I know?",
+      "maxLength": 4000,
+      "consent": { "id": "may_quote", "text": "You may quote my answers without naming me" }
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "text": "May I contact you?",
+      "note": "Optional. Stored separately from your answers, with no link between them.",
+      "fields": [
+        { "id": "email", "type": "email", "text": "Email", "maxLength": 254 },
+        { "id": "company", "type": "text", "text": "Company or project", "maxLength": 200 },
+        {
+          "id": "may_name",
+          "type": "checkbox",
+          "needs": "company",
+          "text": "You may name my company or project as a PySentry user"
+        },
+        {
+          "id": "may_call",
+          "type": "checkbox",
+          "needs": "email",
+          "text": "I'm open to a 20-minute call about how I use PySentry"
+        },
+        {
+          "id": "may_letter",
+          "type": "checkbox",
+          "needs": "email",
+          "text": "I could write a short letter of support for a grant application"
+        }
+      ]
+    }
+  ]
+}

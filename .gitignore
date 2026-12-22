@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.dev.vars
+exports/
+.DS_Store
+.claude/

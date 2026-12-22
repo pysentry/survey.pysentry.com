@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pysentry-survey",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "survey.pysentry.com", "custom_domain": true }],
+  "assets": { "directory": "./public" },
+  // Request logs would put visitor IPs next to submission times.
+  "observability": { "enabled": false },
+  "vars": {
+    // Public key of the Turnstile widget. The secret is set with `wrangler secret put TURNSTILE_SECRET`.
+    "TURNSTILE_SITE_KEY": "REPLACE_WITH_SITE_KEY"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "survey",
+      "database_id": "REPLACE_WITH_DATABASE_ID"
+    }
+  ]
+}
